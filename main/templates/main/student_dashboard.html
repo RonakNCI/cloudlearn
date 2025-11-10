@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 80%; margin-top: 20px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h2>Welcome, {{ request.user.username }}</h2>
+    <p>Role: {{ request.user.role|title }}</p>
+
+    <h3>Departments</h3>
+    <table>
+        <tr>
+            <th>Department</th>
+            <th>Description</th>
+            <th>View Courses</th>
+        </tr>
+        {% for dept in departments %}
+        <tr>
+            <td>{{ dept.name }}</td>
+            <td>{{ dept.description }}</td>
+            <td><a href="{% url 'department_courses' dept.id %}">View Courses</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No departments available.</td></tr>
+        {% endfor %}
+    </table>
+
+    <h3>Your Enrolled Courses</h3>
+    <table>
+        <tr>
+            <th>Course Name</th>
+            <th>Department</th>
+            <th>Faculty</th>
+            <th>Action</th>
+        </tr>
+        {% for course in enrolled_courses %}
+        <tr>
+            <td>{{ course.name }}</td>
+            <td>{{ course.department.name }}</td>
+            <td>{{ course.faculty.username }}</td>
+            <td><a href="{% url 'unenroll_course' course.id %}">Unenroll</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No enrolled courses yet.</td></tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+    <a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>

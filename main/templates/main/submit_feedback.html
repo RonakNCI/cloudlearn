@@ -1,0 +1,10 @@
+<!-- submit_feedback.html -->
+<h2>Feedback for {{ course.name }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Feedback</button>
+</form>
+
+<a href="{% url 'department_courses' course.department.id %}">Back to Courses</a>

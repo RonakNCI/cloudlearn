@@ -1,0 +1,9 @@
+*.sqlite3
+*.pyc
+__pycache__/
+env/
+venv/
+.git/
+.gitignore
+staticfiles/
+media/

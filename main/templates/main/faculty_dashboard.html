@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #1a73e8;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h2 { margin: 0; }
+        main {
+            padding: 30px;
+            max-width: 900px;
+            margin: auto;
+        }
+        section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        h3 {
+            color: #1a73e8;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 5px;
+        }
+        ul { list-style: none; padding: 0; }
+        li { margin: 10px 0; }
+        a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        a:hover { text-decoration: underline; }
+        .logout {
+            background: #e53935;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 5px;
+        }
+        .logout:hover {
+            background: #c62828;
+            text-decoration: none;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        .rating {
+            color: #ff9800;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>Faculty Dashboard</h2>
+        <div>
+            <strong>{{ request.user.username }}</strong> ({{ request.user.role|title }})
+            &nbsp;|&nbsp;
+            <a href="{% url 'logout' %}" class="logout">Logout</a>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h3>Quick Actions</h3>
+            <ul>
+                <li><a href="{% url 'department_list' %}">View / Manage Departments</a></li>
+                <li><a href="{% url 'course_list' %}">View / Manage Courses</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Your Courses & Feedback Overview</h3>
+            {% if courses %}
+                <table>
+                    <tr>
+                        <th>Course</th>
+                        <th>Department</th>
+                        <th>Average Rating</th>
+                        <th>Total Feedback</th>
+                        <th>Actions</th>
+                    </tr>
+                    {% for course in courses %}
+                    <tr>
+                        <td>{{ course.name }}</td>
+                        <td>{{ course.department.name }}</td>
+                        <td class="rating">
+                            {% if course.avg_rating %}
+                                {{ course.avg_rating|floatformat:1 }} ★
+                            {% else %}
+                                No ratings yet
+                            {% endif %}
+                        </td>
+                        <td>{{ course.feedback_count }}</td>
+                        <td>
+                            <a href="{% url 'feedback_list' course.id %}">View Feedback</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p>You haven’t created any courses yet.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

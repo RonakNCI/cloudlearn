@@ -1,0 +1,27 @@
+<h2>Departments</h2>
+
+<a href="{% url 'department_create' %}" class="btn btn-primary">Add Department</a>
+<table border="1" cellpadding="10" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Actions</th>
+    </tr>
+    {% for dept in departments %}
+    <tr>
+        <td>{{ dept.id }}</td>
+        <td>{{ dept.name }}</td>
+        <td>{{ dept.description }}</td>
+        <td>
+            {% if dept.id %}
+                <a href="{% url 'department_update' dept.id %}">Edit</a> |
+                <a href="{% url 'department_delete' dept.id %}">Delete</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No departments found.</td></tr>
+    {% endfor %}
+</table>
+

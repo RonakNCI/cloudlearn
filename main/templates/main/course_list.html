@@ -1,0 +1,23 @@
+<h2>Courses</h2>
+<a href="{% url 'course_create' %}">Add Course</a>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Actions</th>
+    </tr>
+    {% for course in courses %}
+    <tr>
+        <td>{{ course.id }}</td>
+        <td>{{ course.name }}</td>
+        <td>{{ course.department.name }}</td>
+        <td>
+            <a href="{% url 'course_update' course.id %}">Edit</a> |
+            <a href="{% url 'course_delete' course.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No courses found.</td></tr>
+    {% endfor %}
+</table>
