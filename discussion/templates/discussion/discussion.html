@@ -1,0 +1,26 @@
+<div class="container mt-4">
+    <h3 class="mb-3">Discussion: {{ course.name }}</h3>
+
+    <!-- Discussion Form -->
+    <form method="POST" action="{% url 'send_message' course.id %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+
+    <hr>
+
+    <!-- Discussions List -->
+    {% if discussions %}
+        {% for discussion in discussions %}
+            <div class="border rounded p-3 mb-3">
+                <strong>{{ discussion.author.username }}</strong>
+                <span class="badge bg-secondary">{{ discussion.author_role }}</span>
+                <p class="mt-2">{{ discussion.content }}</p>
+                <small class="text-muted">{{ discussion.time }}</small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">No discussions yet. Be the first to start!</p>
+    {% endif %}
+</div>

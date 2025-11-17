@@ -15,7 +15,6 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
@@ -25,8 +24,8 @@ SECRET_KEY = 'django-insecure-d#qlo8hm@_t=u*m%1t6h+r#lpe*63go$2byls=td3zopv4+*1c
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["*"]
-
+ALLOWED_HOSTS = ["55274d2f811e4fd8b138299499a99cfa.vfs.cloud9.us-east-1.amazonaws.com"]
+CSRF_TRUSTED_ORIGINS = ['https://55274d2f811e4fd8b138299499a99cfa.vfs.cloud9.us-east-1.amazonaws.com']
 
 # Application definition
 
@@ -38,7 +37,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'main',
+    'discussion',
+    'chatbot',
 ]
+
+HF_API_TOKEN = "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"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

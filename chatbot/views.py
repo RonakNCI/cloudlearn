@@ -1,0 +1,87 @@
+import google.generativeai as genai
+from django.shortcuts import render
+from django.conf import settings
+from main.models import Department, Course
+from .models import ChatHistory
+
+
+# Configure Gemini
+genai.configure(api_key="AIzaSyCTi8pdV-NBesS59hixe4hF50ULHOAX5Ps")
+gemini_model = genai.GenerativeModel("gemini-2.5-flash")
+
+
+# Build contextual prompt
+def build_context(user):
+    departments = Department.objects.values_list('name', flat=True)
+    courses = Course.objects.values_list('name', flat=True)
+
+    last_chats = ChatHistory.objects.filter(user=user).order_by('-timestamp')[:6]
+    history_text = "\n".join([
+        f"User: {c.message}\nAssistant: {c.response}"
+        for c in reversed(last_chats)
+    ])
+
+    role = user.role if hasattr(user, "role") else "user"
+
+    return f"""
+    You are CloudLearn Assistant. You help users with departments, courses, faculty, student queries.
+
+    User Role: {role}
+
+    Available Departments: {', '.join(departments)}
+    Available Courses: {', '.join(courses)}
+
+    Previous conversation:
+    {history_text}
+
+    IMPORTANT:
+    - Keep replies short and helpful.
+    - Do not hallucinate.
+    - If unsure, ask the user to clarify.
+    """
+
+
+# Generate Gemini Response
+def gemini_query(prompt, user):
+    system_context = build_context(user)
+
+    full_prompt = f"{system_context}\n\nUser: {prompt}\nAssistant:"
+
+    try:
+        response = gemini_model.generate_content(full_prompt)
+        return response.text.strip()
+    except Exception as e:
+        print("Gemini Error:", e)
+        return "Sorry, I couldn't generate a response right now."
+
+
+# Main Chatbot View
+def chatbot_view(request):
+    user = request.user
+    user_message = None
+    bot_response = None
+
+    chat_history = ChatHistory.objects.filter(user=user).order_by('-timestamp')[:12]
+
+    if request.method == "POST":
+        user_message = request.POST.get("message")
+
+        bot_response = gemini_query(user_message, user)
+
+        # Save chat
+        ChatHistory.objects.create(
+            user=user,
+            message=user_message,
+            response=bot_response
+        )
+
+        chat_history = ChatHistory.objects.filter(user=user).order_by('-timestamp')[:12]
+
+    dashboard_url = "student_dashboard" if user.role == "student" else "faculty_dashboard"
+
+    return render(request, "chatbot/chatbot.html", {
+        "chat_history": reversed(chat_history),
+        "user_message": user_message,
+        "bot_response": bot_response,
+        "dashboard_url": dashboard_url,
+    })

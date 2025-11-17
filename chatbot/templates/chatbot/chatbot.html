@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CloudLearn Assistant</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background-color: #f9f9f9; }
+        .chat-container { max-width: 700px; margin: auto; background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .chat-box { max-height: 500px; overflow-y: auto; margin-bottom: 20px; }
+        .user-msg, .bot-msg { margin: 10px 0; padding: 10px 15px; border-radius: 8px; width: fit-content; max-width: 80%; }
+        .user-msg { background-color: #007bff; color: white; margin-left: auto; }
+        .bot-msg { background-color: #e4e6eb; color: #333; }
+        form { display: flex; justify-content: space-between; gap: 10px; }
+        input[type="text"] { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+        button { background-color: #007bff; color: white; border: none; border-radius: 6px; padding: 10px 15px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        a.back-btn { display: inline-block; margin-bottom: 15px; color: #007bff; text-decoration: none; }
+        a.back-btn:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <a href="{% url dashboard_url %}" class="back-btn">← Back to Dashboard</a>
+        <h3>💬 CloudLearn Assistant</h3>
+
+        <div class="chat-box">
+            {% for chat in chat_history %}
+                <div class="user-msg"><strong>You:</strong> {{ chat.message }}</div>
+                <div class="bot-msg"><strong>Bot:</strong> {{ chat.response }}</div>
+            {% empty %}
+                <p style="color:gray;">No previous chats yet. Start a conversation!</p>
+            {% endfor %}
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="message" placeholder="Ask about courses, departments, or discussions..." required>
+            <button type="submit">Send</button>
+        </form>
+
+        <p style="font-size:12px; color:gray; margin-top:10px;">Powered by NCI</p>
+    </div>
+</body>
+</html>

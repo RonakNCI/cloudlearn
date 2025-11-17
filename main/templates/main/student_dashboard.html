@@ -7,6 +7,14 @@
         table { border-collapse: collapse; width: 80%; margin-top: 20px; }
         th, td { border: 1px solid #333; padding: 8px; text-align: left; }
         th { background-color: #f2f2f2; }
+        a.button {
+            text-decoration: none;
+            color: white;
+            background-color: #007bff;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+        a.button:hover { background-color: #0056b3; }
     </style>
 </head>
 <body>
@@ -24,7 +32,7 @@
         <tr>
             <td>{{ dept.name }}</td>
             <td>{{ dept.description }}</td>
-            <td><a href="{% url 'department_courses' dept.id %}">View Courses</a></td>
+            <td><a class="button" href="{% url 'department_courses' dept.id %}">View Courses</a></td>
         </tr>
         {% empty %}
         <tr><td colspan="3">No departments available.</td></tr>
@@ -37,14 +45,17 @@
             <th>Course Name</th>
             <th>Department</th>
             <th>Faculty</th>
-            <th>Action</th>
+            <th>Actions</th>
         </tr>
         {% for course in enrolled_courses %}
         <tr>
             <td>{{ course.name }}</td>
             <td>{{ course.department.name }}</td>
             <td>{{ course.faculty.username }}</td>
-            <td><a href="{% url 'unenroll_course' course.id %}">Unenroll</a></td>
+            <td>
+                <a class="button" href="{% url 'discussion' course.id %}">Discussion</a>
+                <a class="button" href="{% url 'unenroll_course' course.id %}">Unenroll</a>
+            </td>
         </tr>
         {% empty %}
         <tr><td colspan="4">No enrolled courses yet.</td></tr>
@@ -52,6 +63,7 @@
     </table>
 
     <hr>
-    <a href="{% url 'logout' %}">Logout</a>
+    <a href="{% url 'chatbot_student' %}" class="btn btn-info">💬 Chat with CloudLearn Assistant</a>
+    <a href="{% url 'logout' %}" class="button">Logout</a>
 </body>
 </html>
