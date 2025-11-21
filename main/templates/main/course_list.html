@@ -1,23 +1,135 @@
-<h2>Courses</h2>
-<a href="{% url 'course_create' %}">Add Course</a>
-<table>
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Department</th>
-        <th>Actions</th>
-    </tr>
-    {% for course in courses %}
-    <tr>
-        <td>{{ course.id }}</td>
-        <td>{{ course.name }}</td>
-        <td>{{ course.department.name }}</td>
-        <td>
-            <a href="{% url 'course_update' course.id %}">Edit</a> |
-            <a href="{% url 'course_delete' course.id %}">Delete</a>
-        </td>
-    </tr>
-    {% empty %}
-    <tr><td colspan="4">No courses found.</td></tr>
-    {% endfor %}
-</table>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses - Faculty Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #eef2f7;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #003366;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-left h2 { margin: 0; }
+        .navbar-right { display: flex; align-items: center; }
+        .navbar-right span.user-box {
+            color: #ffcc00;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .navbar-right a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .navbar-right a:hover { color: #e6b800; }
+
+        /* Page content */
+        .container { padding: 30px 50px; max-width: 1000px; margin: auto; }
+
+        h2 { color: #003366; margin-bottom: 15px; }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th {
+            background-color: #003366;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        tr:hover { background-color: #eef6ff; }
+
+        /* Buttons */
+        a.btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin: 2px;
+        }
+        a.btn-primary { background-color: #0056ff; color: white; }
+        a.btn-primary:hover { background-color: #003fcc; }
+
+        a.btn-yellow { background-color: #d4a200; color: black; }
+        a.btn-yellow:hover { background-color: #b68b00; }
+
+        a.btn-red { background-color: #d9534f; color: white; }
+        a.btn-red:hover { background-color: #b52b27; }
+
+        .empty-text { color: #555; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <h2>CloudLearn</h2>
+        </div>
+        <div class="navbar-right">
+            <span class="user-box">{{ request.user.username }} ({{ request.user.role|title }})</span>
+            <a href="{% url 'faculty_dashboard' %}">Dashboard</a>
+            <a href="{% url 'logout' %}" style="color:#ffcc00;">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Courses</h2>
+            <a href="{% url 'course_create' %}" class="btn btn-primary">Add Course</a>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+                {% for course in courses %}
+                <tr>
+                    <td>{{ course.id }}</td>
+                    <td>{{ course.name }}</td>
+                    <td>{{ course.department.name }}</td>
+                    <td>
+                        <a href="{% url 'course_update' course.id %}" class="btn btn-yellow">Edit</a>
+                        <a href="{% url 'course_delete' course.id %}" class="btn btn-red">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="empty-text">No courses found.</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,9 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #eef2f7;
+        }
 
-<h2>{{ title }}</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="btn btn-success">Save</button>
-    <a href="{% url 'department_list' %}">Cancel</a>
-</form>
+        /* Navbar */
+        .navbar {
+            background-color: #003366;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-left h2 { margin: 0; }
+        .navbar-right { display: flex; align-items: center; }
+        .navbar-right span.user-box {
+            color: #ffcc00;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .navbar-right a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .navbar-right a:hover { color: #e6b800; }
 
+        /* Page content */
+        .container {
+            padding: 30px 50px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #003366;
+            margin-bottom: 20px;
+        }
+
+        form p {
+            margin-bottom: 15px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-success { background-color: #0056ff; color: white; }
+        .btn-success:hover { background-color: #003fcc; }
+
+        .btn-red { background-color: #d9534f; color: white; }
+        .btn-red:hover { background-color: #b52b27; }
+
+        a.btn-cancel {
+            background-color: #d4a200;
+            color: black;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        a.btn-cancel:hover { background-color: #b68b00; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <h2>CloudLearn</h2>
+        </div>
+        <div class="navbar-right">
+            <span class="user-box">{{ request.user.username }} ({{ request.user.role|title }})</span>
+            <a href="{% url 'faculty_dashboard' %}">Dashboard</a>
+            <a href="{% url 'logout' %}" style="color:#ffcc00;">Logout</a>
+        </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="container">
+        <div class="card">
+            <h2>{{ title }}</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success">Save</button>
+                <a href="{% url 'department_list' %}" class="btn-cancel">Cancel</a>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

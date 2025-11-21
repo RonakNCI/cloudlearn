@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -24,7 +25,7 @@ SECRET_KEY = 'django-insecure-d#qlo8hm@_t=u*m%1t6h+r#lpe*63go$2byls=td3zopv4+*1c
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["55274d2f811e4fd8b138299499a99cfa.vfs.cloud9.us-east-1.amazonaws.com"]
+ALLOWED_HOSTS = ["55274d2f811e4fd8b138299499a99cfa.vfs.cloud9.us-east-1.amazonaws.com", "elbenv.eba-jmdvpzyh.us-east-1.elasticbeanstalk.com"]
 CSRF_TRUSTED_ORIGINS = ['https://55274d2f811e4fd8b138299499a99cfa.vfs.cloud9.us-east-1.amazonaws.com']
 
 # Application definition
@@ -72,14 +73,13 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'cloudlearn.wsgi.application'
 
-
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': os.path.join('/tmp', 'db.sqlite3'),
     }
 }
 

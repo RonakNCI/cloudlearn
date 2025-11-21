@@ -1,27 +1,157 @@
-<h2>Departments</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Departments - Faculty Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #eef2f7;
+        }
 
-<a href="{% url 'department_create' %}" class="btn btn-primary">Add Department</a>
-<table border="1" cellpadding="10" cellspacing="0">
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Description</th>
-        <th>Actions</th>
-    </tr>
-    {% for dept in departments %}
-    <tr>
-        <td>{{ dept.id }}</td>
-        <td>{{ dept.name }}</td>
-        <td>{{ dept.description }}</td>
-        <td>
-            {% if dept.id %}
-                <a href="{% url 'department_update' dept.id %}">Edit</a> |
-                <a href="{% url 'department_delete' dept.id %}">Delete</a>
-            {% endif %}
-        </td>
-    </tr>
-    {% empty %}
-    <tr><td colspan="4">No departments found.</td></tr>
-    {% endfor %}
-</table>
+        /* Navbar */
+        .navbar {
+            background-color: #003366;
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-left h2 { margin: 0; }
+        .navbar-right { display: flex; align-items: center; }
+        .navbar-right span.user-box {
+            color: #ffcc00;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .navbar-right a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .navbar-right a:hover { color: #e6b800; }
 
+        /* Page content */
+        .container { padding: 30px 50px; max-width: 1000px; margin: auto; }
+
+        h2 { color: #003366; margin-bottom: 15px; }
+
+        /* Card layout */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Buttons */
+        .back-btn {
+            display: inline-block;
+            background-color: #d9534f;
+            margin-top: 5px;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background-color: #b52b27;
+        }
+        
+        .btn {
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 2px;
+            text-decoration: none;
+        }
+        .btn-primary { background-color: #0056ff; color: white; }
+        .btn-primary:hover { background-color: #003fcc; }
+
+        .btn-red { background-color: #d9534f; color: white; }
+        .btn-red:hover { background-color: #b52b27; }
+
+        .btn-yellow { background-color: #d4a200; color: black; }
+        .btn-yellow:hover { background-color: #b68b00; }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th {
+            background-color: #003366;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        tr:hover { background-color: #eef6ff; }
+
+        .empty-text { color: #555; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <h2>CloudLearn</h2>
+        </div>
+        <div class="navbar-right">
+            <span class="user-box">{{ request.user.username }} ({{ request.user.role|title }})</span>
+            <a href="{% url 'faculty_dashboard' %}">Dashboard</a>
+            <a href="{% url 'logout' %}" style="color:#ffcc00;">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2>Departments</h2>
+            <a href="{% url 'department_create' %}" class="btn btn-primary">Add Department</a>
+
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+                {% for dept in departments %}
+                <tr>
+                    <td>{{ dept.id }}</td>
+                    <td>{{ dept.name }}</td>
+                    <td>{{ dept.description }}</td>
+                    <td>
+                        {% if dept.id in request.session.my_departments %}
+                            <a class="btn btn-yellow" href="{% url 'department_update' dept.id %}">Edit</a>
+                            <a class="btn btn-red" href="{% url 'department_delete' dept.id %}">Delete</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="empty-text">No departments found.</td>
+                </tr>
+                {% endfor %}
+            </table>
+            
+            <a href="{% url 'student_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+            
+        </div>
+    </div>
+
+</body>
+</html>

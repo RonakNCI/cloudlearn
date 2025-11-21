@@ -96,6 +96,10 @@ def department_create(request):
         form = DepartmentForm(request.POST)
         if form.is_valid():
             form.save()
+            
+            owned = request.session.get("my_departments", [])
+            owned.append(dept.id)
+            request.session["my_departments"] = owned
             return redirect('department_list')
     else:
         form = DepartmentForm()
@@ -105,6 +109,8 @@ def department_create(request):
 @login_required
 @user_passes_test(is_faculty)
 def department_update(request, pk):
+    if pk not in request.session.get("my_departments", []):
+        return redirect('department_list')
     department = Department.objects.get(pk=pk)
     form = DepartmentForm(request.POST or None, instance = department)
     if form.is_valid():
@@ -115,6 +121,8 @@ def department_update(request, pk):
 @login_required
 @user_passes_test(is_faculty)
 def department_delete(request,pk):
+    if pk not in request.session.get("my_departments", []):
+        return redirect('department_list')
     department = Department.objects.get(pk=pk)
     if request.method == "POST":
         department.delete()

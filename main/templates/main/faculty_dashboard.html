@@ -5,96 +5,174 @@
     <title>Faculty Dashboard</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f9fafb;
+            font-family: Arial, sans-serif;
             margin: 0;
-            padding: 0;
+            background-color: #eef2f7;
         }
-        header {
-            background-color: #1a73e8;
+
+        /* Navbar */
+        .navbar {
+            background-color: #003366;
+            padding: 15px 30px;
             color: white;
-            padding: 15px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        header h2 { margin: 0; }
-        main {
-            padding: 30px;
-            max-width: 900px;
-            margin: auto;
+        .navbar-left h2 { margin: 0; }
+        .navbar-right { display: flex; align-items: center; }
+        .navbar-right span.user-box {
+            color: #ffcc00;
+            font-weight: bold;
+            margin-right: 15px;
         }
-        section {
+        .navbar-right a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .navbar-right a:hover { color: #e6b800; }
+
+        /* Page content */
+        .container { padding: 30px 50px; }
+
+        /* Card sections */
+        .card {
             background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
             padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
         }
+
         h3 {
-            color: #1a73e8;
-            border-bottom: 2px solid #1a73e8;
+            color: #003366;
+            border-bottom: 2px solid #003366;
             padding-bottom: 5px;
+            margin-bottom: 15px;
         }
+
+        /* Quick actions */
         ul { list-style: none; padding: 0; }
         li { margin: 10px 0; }
-        a {
-            color: #1a73e8;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        a:hover { text-decoration: underline; }
-        .logout {
-            background: #e53935;
-            color: white;
-            padding: 8px 14px;
-            border-radius: 5px;
-        }
-        .logout:hover {
-            background: #c62828;
+        a.action-btn {
+            color: #0056ff;
+            font-weight: bold;
             text-decoration: none;
         }
+        a.action-btn:hover { color: #003fcc; text-decoration: underline; }
+
+        /* Table */
         table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 15px;
         }
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: left;
-        }
         th {
-            background-color: #f2f2f2;
-            color: #333;
+            background-color: #003366;
+            color: white;
+            padding: 10px;
+            text-align: center;
         }
-        .rating {
-            color: #ff9800;
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        tr:hover { background-color: #eef6ff; }
+
+        /* Buttons */
+        a.btn-blue {
+            background-color: #0056ff;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
             font-weight: bold;
+            text-decoration: none;
+        }
+        a.btn-blue:hover { background-color: #003fcc; }
+
+        /* Rating color */
+        .rating {
+            color: #d4a200;
+            font-weight: bold;
+        }
+
+        /* Empty state text */
+        .empty-text {
+            color: #555;
+            text-align: center;
+            margin-top: 15px;
         }
     </style>
 </head>
 <body>
-    <header>
-        <h2>Faculty Dashboard</h2>
-        <div>
-            <strong>{{ request.user.username }}</strong> ({{ request.user.role|title }})
-            &nbsp;|&nbsp;
-            <a href="{% url 'logout' %}" class="logout">Logout</a>
-        </div>
-    </header>
 
-    <main>
-        <section>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <h2>CloudLearn</h2>
+        </div>
+        <div class="navbar-right">
+            <span class="user-box">{{ request.user.username }} ({{ request.user.role|title }})</span>
+            <a href="{% url 'faculty_dashboard' %}">Dashboard</a>
+            <a href="{% url 'logout' %}" style="color:#ffcc00;">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Quick Actions -->
+        <div class="card">
             <h3>Quick Actions</h3>
             <ul>
-                <li><a href="{% url 'department_list' %}">View / Manage Departments</a></li>
-                <li><a href="{% url 'course_list' %}">View / Manage Courses</a></li>
+                <li><a class="action-btn" href="{% url 'department_list' %}">View / Manage Departments</a></li>
+                <li><a class="action-btn" href="{% url 'course_list' %}">View / Manage Courses</a></li>
             </ul>
-        </section>
+        </div>
 
-        <section>
-            <h3>Your Courses & Feedback Overview</h3>
+        <!-- Courses & Feedback Overview -->
+        <div class="card">
+            <h3>Your Departments & Courses</h3>
+        
+            <!-- ======== YOUR DEPARTMENTS ======== -->
+            <h4 style="margin-top: 20px; color:#003366;">Your Departments</h4>
+        
+            {% if request.session.my_departments %}
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Department Name</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+        
+                    {% for dept in departments %}
+                        {% if dept.id in request.session.my_departments %}
+                        <tr>
+                            <td>{{ dept.id }}</td>
+                            <td>{{ dept.name }}</td>
+                            <td>{{ dept.description }}</td>
+                            <td>
+                                <a class="btn-yellow" href="{% url 'department_update' dept.id %}">Edit</a>
+                                <a class="btn-red" href="{% url 'department_delete' dept.id %}">Delete</a>
+                            </td>
+                        </tr>
+                        {% endif %}
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p class="empty-text">You haven’t created any departments yet.</p>
+            {% endif %}
+        
+        
+            <!-- ======== YOUR COURSES ======== -->
+            <h4 style="margin-top: 25px; color:#003366;">Your Courses & Feedback</h4>
+        
             {% if courses %}
                 <table>
                     <tr>
@@ -104,10 +182,12 @@
                         <th>Total Feedback</th>
                         <th>Actions</th>
                     </tr>
+        
                     {% for course in courses %}
                     <tr>
                         <td>{{ course.name }}</td>
                         <td>{{ course.department.name }}</td>
+        
                         <td class="rating">
                             {% if course.avg_rating %}
                                 {{ course.avg_rating|floatformat:1 }} ★
@@ -115,17 +195,22 @@
                                 No ratings yet
                             {% endif %}
                         </td>
+        
                         <td>{{ course.feedback_count }}</td>
+        
                         <td>
-                            <a href="{% url 'feedback_list' course.id %}">View Feedback</a>
+                            <a class="btn-blue" href="{% url 'feedback_list' course.id %}">View Feedback</a>
                         </td>
                     </tr>
                     {% endfor %}
                 </table>
             {% else %}
-                <p>You haven’t created any courses yet.</p>
+                <p class="empty-text">You haven’t created any courses yet.</p>
             {% endif %}
-        </section>
-    </main>
+        
+        </div>
+
+    </div>
+
 </body>
 </html>

@@ -3,67 +3,209 @@
 <head>
     <title>Student Dashboard</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        table { border-collapse: collapse; width: 80%; margin-top: 20px; }
-        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
-        th { background-color: #f2f2f2; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #eef2f7;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #003366; 
+            padding: 15px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-left h2 {
+            margin: 0;
+        }
+
+        .navbar-right a, .dropdown-btn {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .navbar-right a:hover, .dropdown-btn:hover {
+            color: #e6b800; /* darker yellow */
+        }
+
+        .user-box {
+            font-size: 15px;
+            color: #ffcc00; /* clean yellow accent */
+            margin-right: 20px;
+            font-weight: bold;
+        }
+
+        /* DROPDOWN */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0px 2px 10px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 100;
+            border-radius: 5px;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px;
+            color: #003366;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f0f4ff;
+        }
+
+        /* CONTAINER */
+        .content {
+            padding: 30px 50px;
+        }
+
+        /* CARDS */
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 5px;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #003366;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            text-align: center;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #eef6ff;
+        }
+
+        /* BUTTONS */
         a.button {
+            padding: 6px 14px;
+            border-radius: 6px;
             text-decoration: none;
             color: white;
-            background-color: #007bff;
-            padding: 4px 10px;
-            border-radius: 4px;
+            font-weight: bold;
         }
-        a.button:hover { background-color: #0056b3; }
+
+        .btn-blue { background-color: #0056ff; }
+        .btn-blue:hover { background-color: #003fcc; }
+
+        .btn-red { background-color: #d9534f; }
+        .btn-red:hover { background-color: #b52b27; }
+
+        .btn-yellow { background-color: #d4a200; color: black; }
+        .btn-yellow:hover { background-color: #b68b00; }
+
+        .footer-buttons {
+            margin-top: 30px;
+        }
     </style>
 </head>
 <body>
-    <h2>Welcome, {{ request.user.username }}</h2>
-    <p>Role: {{ request.user.role|title }}</p>
 
-    <h3>Departments</h3>
-    <table>
-        <tr>
-            <th>Department</th>
-            <th>Description</th>
-            <th>View Courses</th>
-        </tr>
-        {% for dept in departments %}
-        <tr>
-            <td>{{ dept.name }}</td>
-            <td>{{ dept.description }}</td>
-            <td><a class="button" href="{% url 'department_courses' dept.id %}">View Courses</a></td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="3">No departments available.</td></tr>
-        {% endfor %}
-    </table>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="navbar-left">
+            <h2>CloudLearn</h2>
+        </div>
+        
+        <div class="navbar-right">
+            <span class="user-box">Welcome, {{ request.user.username }} ({{ request.user.role|title }})</span>
 
-    <h3>Your Enrolled Courses</h3>
-    <table>
-        <tr>
-            <th>Course Name</th>
-            <th>Department</th>
-            <th>Faculty</th>
-            <th>Actions</th>
-        </tr>
-        {% for course in enrolled_courses %}
-        <tr>
-            <td>{{ course.name }}</td>
-            <td>{{ course.department.name }}</td>
-            <td>{{ course.faculty.username }}</td>
-            <td>
-                <a class="button" href="{% url 'discussion' course.id %}">Discussion</a>
-                <a class="button" href="{% url 'unenroll_course' course.id %}">Unenroll</a>
-            </td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="4">No enrolled courses yet.</td></tr>
-        {% endfor %}
-    </table>
+            <!-- Departments dropdown -->
+            <div class="dropdown">
+                <span class="dropdown-btn">Departments ▼</span>
+                <div class="dropdown-content">
+                    {% for dept in departments %}
+                        <a href="{% url 'department_courses' dept.id %}">{{ dept.name }}</a>
+                    {% empty %}
+                        <a>No departments</a>
+                    {% endfor %}
+                </div>
+            </div>
 
-    <hr>
-    <a href="{% url 'chatbot_student' %}" class="btn btn-info">💬 Chat with CloudLearn Assistant</a>
-    <a href="{% url 'logout' %}" class="button">Logout</a>
+            <a href="{% url 'student_dashboard' %}">Dashboard</a>
+            <a href="{% url 'chatbot_student' %}">Chatbot</a>
+            <a href="{% url 'logout' %}" style="color:#ffcc00;">Logout</a>
+        </div>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <div class="content">
+
+        <!-- Enrolled Courses Section -->
+        <div class="card">
+            <h3>Your Enrolled Courses</h3>
+
+            <table>
+                <tr>
+                    <th>Course</th>
+                    <th>Department</th>
+                    <th>Faculty</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for course in enrolled_courses %}
+                <tr>
+                    <td>{{ course.name }}</td>
+                    <td>{{ course.department.name }}</td>
+                    <td>{{ course.faculty.username }}</td>
+                    <td>
+                        <a class="button btn-yellow" href="{% url 'discussion' course.id %}">Discussion</a>
+                        <a class="button btn-red" href="{% url 'unenroll_course' course.id %}">Unenroll</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">You are not enrolled in any courses yet.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <!-- FOOTER BUTTONS -->
+        <div class="footer-buttons">
+            <a class="button btn-blue" href="{% url 'chatbot_student' %}"> Chat with Assistant</a>
+        </div>
+
+    </div>
+
 </body>
 </html>
