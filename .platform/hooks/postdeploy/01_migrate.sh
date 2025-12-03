@@ -1,3 +1,4 @@
+#!/bin/bash
 cd /var/app/current
 
 mkdir -p /var/app/data
