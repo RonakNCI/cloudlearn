@@ -48,6 +48,7 @@ class CourseFeedback(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='feedbacks')
     rating = models.IntegerField(default = 1)
     comment = models.TextField(null=True, blank=True)
+    # name = models.CharField(max_length=10, default=None)
     created_at = models.DateTimeField(auto_now_add=True)
     
     class Meta:
@@ -61,3 +62,4 @@ class CourseFeedback(models.Model):
         if feedbacks.exists():
             return sum(f.rating for f in feedbacks) / feedbacks.count()
         return 0
+        

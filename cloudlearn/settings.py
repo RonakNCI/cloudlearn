@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-d#qlo8hm@_t=u*m%1t6h+r#lpe*63go$2byls=td3zopv4+*1c
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["55274d2f811e4fd8b138299499a99cfa.vfs.cloud9.us-east-1.amazonaws.com", "elbenv.eba-jmdvpzyh.us-east-1.elasticbeanstalk.com"]
+ALLOWED_HOSTS = ["55274d2f811e4fd8b138299499a99cfa.vfs.cloud9.us-east-1.amazonaws.com", "elbenv.eba-jmdvpzyh.us-east-1.elasticbeanstalk.com", "172.31.94.94", "172.31.83.226"]
 CSRF_TRUSTED_ORIGINS = ['https://55274d2f811e4fd8b138299499a99cfa.vfs.cloud9.us-east-1.amazonaws.com']
 
 # Application definition
@@ -79,7 +79,7 @@ WSGI_APPLICATION = 'cloudlearn.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': '/var/app/data/db.sqlite3',
     }
 }
 
