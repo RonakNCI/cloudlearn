@@ -1,5 +1,5 @@
 """ Main Logic for the function """
-
+from django.views.decorators.http import require_http_methods
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required, user_passes_test
@@ -26,6 +26,7 @@ def is_faculty(user):
     return user.is_authenticated and user.role == 'faculty'
 
 # Logins
+@require_http_methods(["GET", "POST"])
 def user_register(request):
     """ user registration """
     if request.method == 'POST':
