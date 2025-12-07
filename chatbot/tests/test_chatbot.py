@@ -1,4 +1,6 @@
 import pytest
+import os
+from dotenv import load_dotenv
 from django.urls import reverse
 from django.contrib.auth import get_user_model
 from chatbot.views import build_context, gemini_query
@@ -6,13 +8,12 @@ from unittest.mock import patch, MagicMock
 from main.models import Department, Course
 from chatbot.models import ChatHistory
 
+load_dotenv()
 User = get_user_model()
 
 @pytest.mark.django_db
 def test_build_context_basic():
-    user = User.objects.create_user(username="testuser", role="student")
-    user.set_password("dummy-pass")
-    user.save()
+    user = User.objects.create_user(username=os.getenv(username), password=os.getenv(password), role="student")
     Department.objects.create(name="Science")
     Course.objects.create(name="Math")
 
