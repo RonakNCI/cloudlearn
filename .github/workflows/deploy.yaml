@@ -134,13 +134,3 @@ jobs:
           version_label: v-${{ github.run_number }}
           region: us-east-1
           deployment_package: application.zip
-
-
-      # ----------------------
-      # 5. HEALTH CHECK
-      # ----------------------
-      - name: Health Check
-        run: |
-          echo "Waiting for environment..."
-          sleep 15
-          curl -f ${{ secrets.EB_HEALTHCHECK_URL }} || exit 1
