@@ -5,9 +5,11 @@ from django.shortcuts import render
 from django.conf import settings
 from main.models import Department, Course
 from .models import ChatHistory
+from dotenv import load_dotenv
 
+load_dotenv()
 # Configure Gemini
-genai.configure(api_key="AIzaSyCTi8pdV-NBesS59hixe4hF50ULHOAX5Ps")
+genai.configure(api_key=os.getenv('api_key'))
 gemini_model = genai.GenerativeModel("gemini-2.5-flash")
 
 def build_context(user):
