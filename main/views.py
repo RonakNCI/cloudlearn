@@ -101,7 +101,7 @@ def department_courses(request, dept_id):
         'main/department_courses.html',
         {'department': department, 'courses': courses})
 
-@require_http_methods(["POST", "GET"])
+@require_http_methods(["GET"])
 @login_required
 def faculty_dashboard(request):
     """ visible to faculty  """
