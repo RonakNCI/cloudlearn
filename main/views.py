@@ -33,15 +33,14 @@ def user_register(request):
         form = UserSignUpForm(request.POST)
         if form.is_valid():
             user = form.save(commit=False)
-            user.role = form.cleaned_data['role']  # Assign role from form
+            user.role = form.cleaned_data['role']
             user.save()
-            # Create profile based on role
             if user.role == 'student':
                 StudentProfile.objects.create(user=user) #pylint: disable=no-member
             else:
                 FacultyProfile.objects.create(user=user) #pylint: disable=no-member
             login(request, user)
-            return redirect('home')  # Or redirect to student/faculty dashboard
+            return redirect('home')
     else:
         form = UserSignUpForm()
     return render(request, 'main/register.html', {'form': form})
@@ -62,7 +61,8 @@ def user_logout(request):
     """ user logouts """
     logout(request)
     return redirect('login')
-
+    
+@require_http_methods(["GET"])
 def home(request):
     """ first page to see """
     if request.user.is_authenticated:
@@ -73,6 +73,7 @@ def home(request):
     return redirect('login')
 
 # Dashboards
+@require_http_methods(["GET"])
 @login_required
 def student_dashboard(request):
     """ visible to students """
@@ -100,7 +101,7 @@ def department_courses(request, dept_id):
         'main/department_courses.html',
         {'department': department, 'courses': courses})
 
-
+@require_http_methods(["POST", "GET"])
 @login_required
 def faculty_dashboard(request):
     """ visible to faculty  """
@@ -111,6 +112,7 @@ def faculty_dashboard(request):
     return render(request, 'main/faculty_dashboard.html')
 
 # Department Section
+@require_http_methods(["GET"])
 @login_required
 @user_passes_test(is_faculty)
 def department_list(request):
@@ -171,6 +173,7 @@ def department_delete(request,pk):
         'main/department_delete.html',
         {'department': department})
 
+@require_http_methods(["GET"])
 @login_required
 @user_passes_test(is_faculty)
 def course_list(request):
