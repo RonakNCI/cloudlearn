@@ -5,6 +5,7 @@ from django.shortcuts import render
 from django.conf import settings
 from main.models import Department, Course
 from .models import ChatHistory
+import os
 from dotenv import load_dotenv
 
 load_dotenv()
