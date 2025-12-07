@@ -10,7 +10,9 @@ User = get_user_model()
 
 @pytest.mark.django_db
 def test_build_context_basic():
-    user = User.objects.create_user(username="test", password="1234", role="student")
+    user = User.objects.create_user(username="testuser", role="student")
+    user.set_password("dummy-pass")
+    user.save()
     Department.objects.create(name="Science")
     Course.objects.create(name="Math")
 
