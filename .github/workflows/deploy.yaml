@@ -10,25 +10,23 @@ on:
 jobs:
   sonar:
     name: SonarCloud Scan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest  # You can also use windows-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Shallow clones should be disabled for proper analysis
+          fetch-depth: 0
 
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_PROJECT_KEY: ${{ secrets.SONAR_PROJECT_KEY }}
-          SONAR_ORG_KEY: ${{ secrets.SONAR_ORG_KEY }}
 
   deploy:
     name: Deploy to Elastic Beanstalk
     runs-on: ubuntu-latest
-    needs: sonar   # deploy runs only after SonarCloud scan passes
+    needs: sonar   # deploy runs only after Sonar scan passes
 
     steps:
       - name: Checkout code
