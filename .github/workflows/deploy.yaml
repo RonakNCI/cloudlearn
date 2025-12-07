@@ -33,7 +33,7 @@ jobs:
 
       - name: Run PyLint
         run: |
-          pylint users quizzes quizapp --exit-zero
+          pylint main discussion chatbot --exit-zero
 
 
 
