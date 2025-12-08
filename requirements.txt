@@ -39,3 +39,4 @@ uritemplate==4.2.0
 urllib3==1.26.20
 wrapt==2.0.1
 python-dotenv
+coverage
