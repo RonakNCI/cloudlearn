@@ -9,7 +9,6 @@
             background-color: #eef2f7;
         }
 
-        /* NAVBAR */
         .navbar {
             background-color: #003366; 
             padding: 15px 30px;
@@ -32,17 +31,16 @@
         }
 
         .navbar-right a:hover, .dropdown-btn:hover {
-            color: #e6b800; /* darker yellow */
+            color: #e6b800;
         }
 
         .user-box {
             font-size: 15px;
-            color: #ffcc00; /* clean yellow accent */
+            color: #ffcc00;
             margin-right: 20px;
             font-weight: bold;
         }
 
-        /* DROPDOWN */
         .dropdown {
             position: relative;
             display: inline-block;
@@ -74,12 +72,10 @@
             background-color: #f0f4ff;
         }
 
-        /* CONTAINER */
         .content {
             padding: 30px 50px;
         }
 
-        /* CARDS */
         .card {
             background: white;
             padding: 20px;
@@ -94,7 +90,6 @@
             padding-bottom: 5px;
         }
 
-        /* TABLE */
         table {
             width: 100%;
             border-collapse: collapse;
@@ -117,7 +112,6 @@
             background-color: #eef6ff;
         }
 
-        /* BUTTONS */
         a.button {
             padding: 6px 14px;
             border-radius: 6px;
@@ -142,7 +136,6 @@
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <div class="navbar">
         <div class="navbar-left">
             <h2>CloudLearn</h2>
@@ -151,7 +144,6 @@
         <div class="navbar-right">
             <span class="user-box">Welcome, {{ request.user.username }} ({{ request.user.role|title }})</span>
 
-            <!-- Departments dropdown -->
             <div class="dropdown">
                 <span class="dropdown-btn">Departments ▼</span>
                 <div class="dropdown-content">
@@ -169,7 +161,6 @@
         </div>
     </div>
 
-    <!-- PAGE CONTENT -->
     <div class="content">
 
         <!-- Enrolled Courses Section -->
@@ -200,7 +191,6 @@
             </table>
         </div>
 
-        <!-- FOOTER BUTTONS -->
         <div class="footer-buttons">
             <a class="button btn-blue" href="{% url 'chatbot_student' %}"> Chat with Assistant</a>
         </div>
