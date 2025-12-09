@@ -130,7 +130,7 @@ def department_create(request):
     if request.method == "POST":
         form = DepartmentForm(request.POST)
         if form.is_valid():
-            form.save()
+            dept = form.save()
             owned = request.session.get("my_departments", [])
             owned.append(dept.id)
             request.session["my_departments"] = owned
