@@ -5,6 +5,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from main.models import Course
 from discussion.models import StudentDiscussion, FacultyDiscussion
+from main.models import Course, FacultyProfile, StudentProfile
 from discussion.forms import DiscussionForm
 
 def get_course_discussions(course):
